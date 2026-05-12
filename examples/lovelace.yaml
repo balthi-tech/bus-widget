@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Carte Lovelace — Bus 186 & 323 au Kremlin-Bicêtre
+# À coller dans votre dashboard Lovelace (éditeur YAML de la carte)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Version compacte : un seul widget pour les deux sens ──
+type: custom:bus-idfm-card
+title: Bus Leclerc (Kremlin-Bicêtre)
+entities:
+  - entity: sensor.bus_186_vers_villejuif
+    line: "186"
+    color: "#0057A8"      # Bleu RATP
+  - entity: sensor.bus_186_vers_antony
+    line: "186 ↓"
+    color: "#003E86"
+  - entity: sensor.bus_323_direction_a
+    line: "323"
+    color: "#00796B"      # Vert sarcelle
+  - entity: sensor.bus_323_direction_b
+    line: "323 ↓"
+    color: "#00574E"
+
+---
+# ── Version tableau de bord : grille 2 colonnes ──
+type: grid
+columns: 2
+square: false
+cards:
+  - type: custom:bus-idfm-card
+    title: "186 — Villejuif"
+    entities:
+      - entity: sensor.bus_186_vers_villejuif
+        line: "186"
+        color: "#0057A8"
+
+  - type: custom:bus-idfm-card
+    title: "186 — Antony"
+    entities:
+      - entity: sensor.bus_186_vers_antony
+        line: "186"
+        color: "#0057A8"
+
+  - type: custom:bus-idfm-card
+    title: "323 — Direction A"
+    entities:
+      - entity: sensor.bus_323_direction_a
+        line: "323"
+        color: "#00796B"
+
+  - type: custom:bus-idfm-card
+    title: "323 — Direction B"
+    entities:
+      - entity: sensor.bus_323_direction_b
+        line: "323"
+        color: "#00796B"

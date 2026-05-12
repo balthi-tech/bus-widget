@@ -1,0 +1,10 @@
+{
+  "domain": "bus_idfm",
+  "name": "Bus IDFM Temps Réel",
+  "version": "1.0.0",
+  "documentation": "https://github.com/balthi-tech/bus-widget",
+  "requirements": [],
+  "dependencies": [],
+  "codeowners": [],
+  "iot_class": "cloud_polling"
+}

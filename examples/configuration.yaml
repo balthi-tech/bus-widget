@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Exemple de configuration Home Assistant pour le widget bus IDFM
+# Emplacement: homeassistant/configuration.yaml (ou sensors.yaml si split config)
+# ─────────────────────────────────────────────────────────────────────────────
+
+sensor:
+  - platform: bus_idfm
+    api_key: "VOTRE_CLE_API_PRIM"   # Inscrivez-vous sur https://prim.iledefrance-mobilites.fr/
+
+    stops:
+      # ── Arrêt côté Villejuif (direction centre) ──
+      - name: "Bus 186 vers Villejuif"
+        # Stop ID à trouver avec: python tools/find_stops.py --api-key CLE --lat 48.8071 --lon 2.3543
+        stop_id: "STIF:StopPoint:Q:411397:"   # ← Remplacer par l'ID réel trouvé avec find_stops.py
+        line_ref: "STIF:Line::C01742:"         # Ligne 186 RATP
+        max_departures: 4
+
+      # ── Arrêt côté Paris (direction Antony) ──
+      - name: "Bus 186 vers Antony"
+        stop_id: "STIF:StopPoint:Q:411398:"   # ← Remplacer par l'ID réel (arrêt sens inverse)
+        line_ref: "STIF:Line::C01742:"
+        max_departures: 4
+
+      # ── Ligne 323 ──
+      - name: "Bus 323 direction A"
+        stop_id: "STIF:StopPoint:Q:411397:"   # ← Même arrêt physique, filtré par ligne
+        line_ref: "STIF:Line::C02218:"         # Ligne 323 — vérifier la ref avec find_stops.py
+        max_departures: 4
+
+      - name: "Bus 323 direction B"
+        stop_id: "STIF:StopPoint:Q:411398:"
+        line_ref: "STIF:Line::C02218:"
+        max_departures: 4
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Enregistrement de la carte JS dans Lovelace
+# À ajouter dans: homeassistant/configuration.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+
+lovelace:
+  resources:
+    - url: /local/bus-idfm-card.js
+      type: module
